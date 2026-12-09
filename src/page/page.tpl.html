@@ -113,6 +113,53 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
 .viewer iframe{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:520px){.vtitle small{display:none}}
 body.locked{overflow:hidden}
+/* second guide: iPad frames, stage on the right */
+.feature.alt{grid-template-columns:minmax(0,6fr) minmax(0,5fr);background:radial-gradient(90% 80% at 80% 45%,rgba(143,92,255,.14),transparent 62%),linear-gradient(180deg,#fff,#f8f6fd)}
+.feature.alt{align-items:start}
+.feature.alt .stage{order:2;margin-top:clamp(24px,7vw,96px)}
+@media (max-width:860px){.feature.alt{grid-template-columns:minmax(0,1fr)}.feature.alt .stage{order:0;margin-top:0}}
+.ipad{position:absolute;width:clamp(220px,24vw,300px);aspect-ratio:3/4;border-radius:24px;padding:9px;background:#0b0610;box-shadow:0 30px 50px -22px rgba(40,20,80,.45),inset 0 0 0 1.5px #4a3a56;max-width:100%}
+.ipad img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px}
+.ipad.back{transform:translate(-30%,-4%) rotate(-7deg);opacity:.9}
+.ipad.back2{transform:translate(30%,6%) rotate(7deg);opacity:.9}
+button.ipad.front{position:relative;z-index:2;cursor:pointer;border:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+button.ipad.front:hover{transform:translateY(-6px) scale(1.015)}
+.pulse.pbpulse{left:71%;top:89%;width:41%;height:17%;border-radius:12px}
+@media (prefers-reduced-motion:reduce){button.ipad.front{transition:none}}
+.modules{margin-top:clamp(44px,6vw,72px)}
+.mlabel{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;display:flex;align-items:center;gap:14px}
+.mlabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.modcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:18px 20px 18px 18px;box-shadow:0 14px 30px -24px rgba(60,10,40,.5);transition:transform .2s,border-color .2s,box-shadow .2s}
+.modcard:hover{transform:translateY(-2px);border-color:var(--pink);box-shadow:0 18px 34px -22px rgba(227,19,86,.55)}
+.modcard .ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#731643,#e31356)}
+.modcard.pb .ic{background:linear-gradient(135deg,#e31356,#8f5cff)}
+.modcard .ic svg{width:30px;height:30px}
+.modcard b{display:block;font-family:var(--display);font-size:20px;line-height:1.2}
+.modcard small{display:block;color:var(--faint);font-size:13.5px;font-weight:500;margin-top:2px}
+.modcard .arr{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink)}
+.modcard.pb .arr{background:#efe8ff;color:#7a45f0}
+.modcard .arr svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.modcard{transition:none}}
+/* Selfie Bot: blinking eyes on the cover and a speech bubble */
+.blink{position:absolute;top:29%;width:2.8%;height:2.3%;transform:translate(-50%,-50%) scaleY(0);background:#0d0b16;border-radius:40%;pointer-events:none;animation:blink 4.2s infinite}
+.blink::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:22%;margin-top:-11%;background:#35c3ff;border-radius:2px}
+.blink.l{left:48.6%}.blink.r{left:51.1%}
+@keyframes blink{0%,90%,100%{transform:translate(-50%,-50%) scaleY(0)}93%,96%{transform:translate(-50%,-50%) scaleY(1)}}
+.botsay{position:absolute;left:50%;bottom:-178px;transform:translateX(-50%);width:min(100%,420px);display:flex;align-items:flex-end;gap:12px;z-index:3}
+.botsay .av{flex:none;width:56px;height:56px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#2a1b46,#120c1d);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 10px 24px -10px rgba(60,40,140,.7)}
+.botsay .av svg{width:44px;height:44px;overflow:visible}
+.botsay .eyes{transform-origin:32px 31px;animation:botblink 4.2s infinite}
+@keyframes botblink{0%,90%,100%{transform:scaleY(1)}93%,96%{transform:scaleY(.08)}}
+.botsay .bub{position:relative;background:#fff;border:1.5px solid #e4dcf7;border-radius:18px 18px 18px 6px;padding:11px 15px;box-shadow:0 14px 30px -18px rgba(90,60,170,.55);text-align:left}
+.botsay .bub::before{content:"";position:absolute;left:-8px;bottom:10px;width:14px;height:14px;background:#fff;border-left:1.5px solid #e4dcf7;border-bottom:1.5px solid #e4dcf7;transform:rotate(45deg);border-radius:0 0 0 3px}
+.botsay .bub b{display:block;font-family:var(--display);font-size:15px;line-height:1.25;background:linear-gradient(90deg,#e31356,#8f5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.botsay .bub span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted);font-weight:500;margin-top:2px}
+.feature.alt .stage{margin-bottom:220px}
+@media (max-width:860px){.feature.alt .stage{margin-bottom:250px}.botsay{bottom:-210px}}
+@media (prefers-reduced-motion:reduce){.blink,.botsay .eyes{animation:none}}
+.badge.mod.ai{background:linear-gradient(90deg,#e31356,#8f5cff)}
 .seg.mini{padding:2px;background:#fdeef4;border:1px solid #f6cfe0;align-self:center}
 .seg.mini button{padding:3px 10px;font-size:12px;font-weight:600;color:var(--pink)}
 .seg.mini button[aria-pressed="true"]{background:var(--pink);color:#fff}
@@ -140,12 +187,13 @@ body.locked{overflow:hidden}
         <h1 data-i="h1" data-html>Learn the app <em>screen by screen.</em></h1>
         <p class="lede" data-i="lede">Interactive guides built from the real app. Tap the screens just like on your iPad or iPhone and see what every option does.</p>
       </div>
-      <div class="seg" role="group" aria-label="Language">
-        <button type="button" id="l-en" data-lang="en"><span class="lf">English</span><span class="ls">EN</span></button>
-        <button type="button" id="l-es" data-lang="es"><span class="lf">Español</span><span class="ls">ES</span></button>
-        <button type="button" id="l-fr" data-lang="fr"><span class="lf">Français</span><span class="ls">FR</span></button>
-        <button type="button" id="l-it" data-lang="it"><span class="lf">Italiano</span><span class="ls">IT</span></button>
-        <button type="button" id="l-pt" data-lang="pt"><span class="lf">Português</span><span class="ls">PT</span></button>
+    </section>
+
+    <section class="modules" aria-labelledby="mlabel">
+      <h2 class="mlabel" id="mlabel" data-i="mlabel">Choose your tutorial</h2>
+      <div class="mgrid">
+        <button type="button" class="modcard" id="mod-360"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="16" cy="22" rx="12" ry="4"/><path d="M16 22V7"/><rect x="12.5" y="4" width="7" height="11" rx="1.6" fill="currentColor" fill-opacity=".25"/><path d="M27 18.5c1.3.9 2 2 2 3.5" /></svg></span><span><b>360 Photo Booth</b><small data-i="m360">Operator guide · 6 chapters</small></span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="modcard pb" id="mod-pb"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="9" width="22" height="16" rx="3"/><circle cx="16" cy="17" r="4.5"/><path d="M11 9l1.6-3h6.8L21 9"/><path d="M26 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor" stroke="none"/></svg></span><span><b>Photo Booth AI</b><small data-i="mpb">Operator guide · 13 chapters</small></span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
     </section>
 
@@ -180,6 +228,28 @@ body.locked{overflow:hidden}
       </div>
     </section>
 
+    <section class="feature alt" aria-labelledby="gpb">
+      <div class="stage">
+        <div class="ipad back" aria-hidden="true"><img src="__PB2__" alt=""></div>
+        <div class="ipad back2" aria-hidden="true"><img src="__PB3__" alt=""></div>
+        <button type="button" class="ipad front" id="cover-pb" aria-label="Open the Photo Booth AI Guide">
+          <img src="__PB1__" alt="Selfie Booth AI welcome screen with the AI Photo Booth event type selected">
+          <span class="blink l"></span><span class="blink r"></span>
+          <span class="pulse pbpulse"></span>
+        </button>
+        <span class="taphint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V8.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.8-2.4L3.8 15a1.6 1.6 0 0 1 2.4-2.1L9 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="hint">Tap the screen to start the guide</span></span>
+        <div class="botsay"><span class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="5" x2="32" y2="13" stroke="#35c3ff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.2" fill="#35c3ff"/><rect x="8" y="13" width="48" height="42" rx="12" fill="#0d0b16" stroke="#35c3ff" stroke-width="3.2"/><g class="eyes"><circle cx="23" cy="31" r="6.4" fill="none" stroke="#35c3ff" stroke-width="3"/><circle cx="41" cy="31" r="6.4" fill="none" stroke="#35c3ff" stroke-width="3"/><circle cx="23" cy="31" r="2.6" fill="#fff"/><circle cx="41" cy="31" r="2.6" fill="#fff"/></g><path d="M23 44q9 6 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><div class="bub"><b data-i="botname">Hi! I'm Selfie Bot.</b><span data-i="botsay">Inside the app I help you create your events, improve your AI prompts and answer your questions.</span></div></div>
+      </div>
+
+      <div class="info">
+        <div class="badges"><span class="badge mod ai">Photo Booth AI</span><span class="badge" data-i="b2">Operator guide</span><span class="seg mini" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="pt">PT</button></span></div>
+        <h2 id="gpb" data-i="pbh2">Photo Booth AI Guide</h2>
+        <p class="desc" data-i="pbdesc">Photo, GIF, Boomerang and Video events, templates and overlays, and the full AI Photo Booth setup: AI effects, processing and AI templates. Every step uses real iPad screens from Selfie Booth AI.</p>
+        <button type="button" class="cta" id="open-pb"><span data-i="cta">Open the guide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <ol class="chapters" id="chapters-pb"></ol>
+      </div>
+    </section>
+
     <section class="help">
       <div>
         <h3 data-i="hh1">From inside the app</h3>
@@ -198,7 +268,7 @@ body.locked{overflow:hidden}
 <div class="viewer" id="viewer" hidden>
   <div class="vbar">
     <button type="button" class="back" id="close"><span aria-hidden="true">←</span><span data-i="back">Tutorials</span></button>
-    <div class="vtitle">360 Photo Booth Guide<small>Selfie Booth AI</small></div>
+    <div class="vtitle"><span id="vt">360 Photo Booth Guide</span><small>Selfie Booth AI</small></div>
     <div class="seg" role="group" aria-label="Language">
       <button type="button" id="v-en" data-lang="en">EN</button>
       <button type="button" id="v-es" data-lang="es">ES</button>
@@ -212,6 +282,8 @@ body.locked{overflow:hidden}
 
 <script>
 const GUIDE="360/index.html";
+const GUIDE_PB="pb/index.html";
+const CH_PB=[{"id": "create", "k": "1", "en": "Create an event", "es": "Crear un evento", "fr": "Créer un événement", "it": "Crea un evento", "pt": "Criar um evento", "subs": [["quick", "1.1", "Quick Event", "Quick Event", "Quick Event", "Quick Event", "Quick Event"]]}, {"id": "capture", "k": "2", "en": "Capture Modes", "es": "Modos de captura", "fr": "Modes de capture", "it": "Modalità di scatto", "pt": "Modos de captura"}, {"id": "templates", "k": "3", "en": "Templates & Overlays", "es": "Plantillas y overlays", "fr": "Modèles et overlays", "it": "Modelli e overlay", "pt": "Modelos e overlays", "subs": [["design-ai", "3.1", "Design Overlays with AI", "Diseñar overlays con AI", "Créer des overlays avec l'AI", "Creare overlay con l'AI", "Criar overlays com AI"], ["editor", "3.2", "Template Editor", "Editor de plantillas", "Éditeur de modèles", "Editor dei modelli", "Editor de modelos"], ["bg-removal", "3.3", "BG Removal", "Quitar fondo", "Supprimer l'arrière-plan", "Rimuovere lo sfondo", "Remover o fundo"]]}, {"id": "start", "k": "4", "en": "Attract Screen", "es": "Pantalla de inicio", "fr": "Écran d'accueil", "it": "Schermata iniziale", "pt": "Tela inicial"}, {"id": "overlays", "k": "5", "en": "Stickers", "es": "Stickers", "fr": "Stickers", "it": "Stickers", "pt": "Stickers"}, {"id": "filters", "k": "6", "en": "Filters & Effects", "es": "Filtros y efectos", "fr": "Filtres et effets", "it": "Filtri ed effetti", "pt": "Filtros e efeitos"}, {"id": "ai-photo", "k": "7", "en": "AI Photo Booth event", "es": "Evento AI Photo Booth", "fr": "Événement AI Photo Booth", "it": "Evento AI Photo Booth", "pt": "Evento AI Photo Booth", "subs": [["ai-text", "7.1", "Customizable Text", "Customizable Text", "Customizable Text", "Customizable Text", "Customizable Text"], ["ai-effects", "7.2", "AI Effects", "AI Effects", "AI Effects", "AI Effects", "AI Effects"], ["ai-processing", "7.3", "AI Processing", "AI Processing", "AI Processing", "AI Processing", "AI Processing"], ["ai-templates", "7.4", "AI templates", "Plantillas AI", "Modèles AI", "Modelli AI", "Modelos AI"]]}, {"id": "cameras", "k": "8", "en": "Cameras", "es": "Cámaras", "fr": "Caméras", "it": "Fotocamere", "pt": "Câmeras"}, {"id": "sharing", "k": "9", "en": "Sharing", "es": "Compartir", "fr": "Partage", "it": "Condivisione", "pt": "Compartilhar"}, {"id": "printing", "k": "10", "en": "Printing", "es": "Impresión", "fr": "Impression", "it": "Stampa", "pt": "Impressão"}, {"id": "gallery", "k": "11", "en": "Gallery & Live Gallery", "es": "Galería y Live Gallery", "fr": "Galerie et Live Gallery", "it": "Galleria e Live Gallery", "pt": "Galeria e Live Gallery"}, {"id": "sharestation", "k": "12", "en": "Share Station", "es": "Share Station", "fr": "Share Station", "it": "Share Station", "pt": "Share Station", "subs": [["datacapture", "12.1", "Data Capture", "Captura de datos", "Collecte de données", "Raccolta dati", "Coleta de dados"]]}, {"id": "help", "k": "13", "en": "Help & Support", "es": "Ayuda y soporte", "fr": "Aide et assistance", "it": "Aiuto e assistenza", "pt": "Ajuda e suporte"}];
 const CH=[
  {id:"create-event",k:"1",en:"Create Event",es:"Crear evento",fr:"Créer un événement",it:"Crea evento",pt:"Criar evento"},
  {id:"select-features",k:"2",en:"Select Features",es:"Seleccionar funciones",fr:"Sélectionner les fonctions",it:"Seleziona funzioni",pt:"Selecionar recursos",subs:[
@@ -232,7 +304,7 @@ const T={es:{rib1:"Propuesta de diseño",rib2:"El encabezado y el pie vienen de 
  desc:"Desde crear tu primer evento hasta compartir los videos y cerrarlo. Cada paso usa pantallas reales de Selfie Booth AI, con el mismo texto de ayuda que ves al tocar ? en la app.",
  s1:"capítulos",s2:"temas",s3:"pantallas reales",cta:"Abrir la guía",hh1:"Desde la app",
  hp1:"Toca tu ícono de perfil <span class=\"avatar\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"3.6\" fill=\"currentColor\"/><path d=\"M5.5 19.2a6.8 6.8 0 0 1 13 0\" fill=\"currentColor\"/></svg></span> arriba a la derecha de la pantalla de inicio y luego <b>Help &amp; Support</b>. Cada tarjeta de la configuración del evento también tiene su propio <b>?</b> con una explicación rápida.",
- hh2:"¿Necesitas más ayuda?",hp2:"Escribe a nuestro equipo de soporte. Incluye la versión de la app y una captura si puedes.",copy:"Copiar",copied:"Copiado",back:"Tutoriales",open:"Abrir"},
+ hh2:"¿Necesitas más ayuda?",hp2:"Escribe a nuestro equipo de soporte. Incluye la versión de la app y una captura si puedes.",copy:"Copiar",copied:"Copiado",back:"Tutoriales",open:"Abrir",botname:"¡Hola! Soy Selfie Bot.",botsay:"Dentro de la app te ayudo a crear tus eventos, mejorar tus prompts de AI y responder tus dudas.",mlabel:"Elige tu tutorial",m360:"Guía del operador · 6 capítulos",mpb:"Guía del operador · 13 capítulos",pbh2:"Guía Photo Booth AI",pbdesc:"Eventos de Foto, GIF, Boomerang y Video, plantillas y overlays, y toda la configuración de AI Photo Booth: efectos de AI, procesamiento y plantillas AI. Cada paso usa pantallas reales de iPad de Selfie Booth AI."},
 fr:{rib1:"Proposition de design",rib2:"L'en-tête et le pied de page viennent de votre site actuel. Seule la section centrale est nouvelle.",
  nf:"Fonctionnalités",np:"Tarifs",nt:"Tutoriels",nc:"Contact",ndl:"Télécharger l'app",eye:"Tutoriels",
  h1:"Apprenez l'app <em>écran par écran.</em>",lede:"Des guides interactifs créés à partir de la vraie app. Touchez les écrans comme sur votre iPad ou iPhone et découvrez ce que fait chaque option.",
@@ -240,7 +312,7 @@ fr:{rib1:"Proposition de design",rib2:"L'en-tête et le pied de page viennent de
  desc:"De la création de votre premier événement jusqu'au partage des vidéos et à sa clôture. Chaque étape utilise de vrais écrans de Selfie Booth AI, avec le même texte d'aide que lorsque vous touchez ? dans l'app.",
  cta:"Ouvrir le guide",hh1:"Depuis l'app",
  hp1:"Touchez votre icône de profil <span class=\"avatar\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"3.6\" fill=\"currentColor\"/><path d=\"M5.5 19.2a6.8 6.8 0 0 1 13 0\" fill=\"currentColor\"/></svg></span> en haut à droite de l'écran d'accueil, puis <b>Help &amp; Support</b>. Chaque carte de la configuration de l'événement a aussi son propre <b>?</b> avec une explication rapide.",
- hh2:"Besoin d'aide ?",hp2:"Écrivez à notre équipe d'assistance. Indiquez la version de l'app et joignez une capture d'écran si possible.",copy:"Copier",copied:"Copié",back:"Tutoriels",open:"Ouvrir"},
+ hh2:"Besoin d'aide ?",hp2:"Écrivez à notre équipe d'assistance. Indiquez la version de l'app et joignez une capture d'écran si possible.",copy:"Copier",copied:"Copié",back:"Tutoriels",open:"Ouvrir",botname:"Bonjour ! Je suis Selfie Bot.",botsay:"Dans l'app, je vous aide à créer vos événements, à améliorer vos prompts AI et à répondre à vos questions.",mlabel:"Choisissez votre tutoriel",m360:"Guide de l'opérateur · 6 chapitres",mpb:"Guide de l'opérateur · 13 chapitres",pbh2:"Guide Photo Booth AI",pbdesc:"Événements Photo, GIF, Boomerang et Vidéo, modèles et overlays, et toute la configuration d'AI Photo Booth : effets AI, traitement et modèles AI. Chaque étape utilise de vrais écrans iPad de Selfie Booth AI."},
 it:{rib1:"Proposta di design",rib2:"L'intestazione e il piè di pagina vengono dal tuo sito attuale. Solo la sezione centrale è nuova.",
  nf:"Funzionalità",np:"Prezzi",nt:"Tutorial",nc:"Contatti",ndl:"Scarica l'app",eye:"Tutorial",
  h1:"Impara l'app <em>schermata per schermata.</em>",lede:"Guide interattive create con l'app reale. Tocca le schermate come sul tuo iPad o iPhone e scopri cosa fa ogni opzione.",
@@ -248,7 +320,7 @@ it:{rib1:"Proposta di design",rib2:"L'intestazione e il piè di pagina vengono d
  desc:"Dalla creazione del tuo primo evento fino alla condivisione dei video e alla sua chiusura. Ogni passo usa schermate reali di Selfie Booth AI, con lo stesso testo di aiuto che vedi quando tocchi ? nell'app.",
  cta:"Apri la guida",hh1:"Dall'app",
  hp1:"Tocca la tua icona del profilo <span class=\"avatar\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"3.6\" fill=\"currentColor\"/><path d=\"M5.5 19.2a6.8 6.8 0 0 1 13 0\" fill=\"currentColor\"/></svg></span> in alto a destra nella schermata iniziale, poi <b>Help &amp; Support</b>. Ogni scheda della configurazione dell'evento ha anche il suo <b>?</b> con una spiegazione rapida.",
- hh2:"Ti serve aiuto?",hp2:"Scrivi al nostro team di assistenza. Indica la versione dell'app e allega uno screenshot se puoi.",copy:"Copia",copied:"Copiato",back:"Tutorial",open:"Apri"},
+ hh2:"Ti serve aiuto?",hp2:"Scrivi al nostro team di assistenza. Indica la versione dell'app e allega uno screenshot se puoi.",copy:"Copia",copied:"Copiato",back:"Tutorial",open:"Apri",botname:"Ciao! Sono Selfie Bot.",botsay:"Nell'app ti aiuto a creare i tuoi eventi, migliorare i tuoi prompt AI e rispondere alle tue domande.",mlabel:"Scegli il tuo tutorial",m360:"Guida per l'operatore · 6 capitoli",mpb:"Guida per l'operatore · 13 capitoli",pbh2:"Guida Photo Booth AI",pbdesc:"Eventi Foto, GIF, Boomerang e Video, modelli e overlay e tutta la configurazione di AI Photo Booth: effetti AI, elaborazione e modelli AI. Ogni passo usa schermate iPad reali di Selfie Booth AI."},
 pt:{rib1:"Proposta de design",rib2:"O cabeçalho e o rodapé vêm do seu site atual. Só a seção do meio é nova.",
  nf:"Recursos",np:"Preços",nt:"Tutoriais",nc:"Contato",ndl:"Baixar o app",eye:"Tutoriais",
  h1:"Aprenda o app <em>tela por tela.</em>",lede:"Guias interativos feitos com o app real. Toque nas telas como no seu iPad ou iPhone e veja o que cada opção faz.",
@@ -256,7 +328,7 @@ pt:{rib1:"Proposta de design",rib2:"O cabeçalho e o rodapé vêm do seu site at
  desc:"Da criação do seu primeiro evento até o compartilhamento dos vídeos e o encerramento. Cada passo usa telas reais do Selfie Booth AI, com o mesmo texto de ajuda que você vê ao tocar em ? no app.",
  cta:"Abrir o guia",hh1:"Pelo app",
  hp1:"Toque no seu ícone de perfil <span class=\"avatar\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"3.6\" fill=\"currentColor\"/><path d=\"M5.5 19.2a6.8 6.8 0 0 1 13 0\" fill=\"currentColor\"/></svg></span> no canto superior direito da tela inicial e depois em <b>Help &amp; Support</b>. Cada cartão da configuração do evento também tem o seu próprio <b>?</b> com uma explicação rápida.",
- hh2:"Precisa de mais ajuda?",hp2:"Escreva para a nossa equipe de suporte. Inclua a versão do app e uma captura de tela, se puder.",copy:"Copiar",copied:"Copiado",back:"Tutoriais",open:"Abrir"}};
+ hh2:"Precisa de mais ajuda?",hp2:"Escreva para a nossa equipe de suporte. Inclua a versão do app e uma captura de tela, se puder.",copy:"Copiar",copied:"Copiado",back:"Tutoriais",open:"Abrir",botname:"Oi! Eu sou o Selfie Bot.",botsay:"Dentro do app eu ajudo você a criar seus eventos, melhorar seus prompts de AI e tirar suas dúvidas.",mlabel:"Escolha seu tutorial",m360:"Guia do operador · 6 capítulos",mpb:"Guia do operador · 13 capítulos",pbh2:"Guia Photo Booth AI",pbdesc:"Eventos de Foto, GIF, Boomerang e Vídeo, modelos e overlays, e toda a configuração do AI Photo Booth: efeitos de AI, processamento e modelos AI. Cada passo usa telas reais de iPad do Selfie Booth AI."}};
 const EN={};document.querySelectorAll("[data-i]").forEach(el=>EN[el.dataset.i]=el.dataset.html!==undefined?el.innerHTML:el.textContent);
 EN.copied="Copied";EN.open="Open";
 let lang="en";
@@ -265,14 +337,18 @@ try{if(!localStorage.getItem("sbai-lang")){const n=(navigator.language||"").slic
 const $=id=>document.getElementById(id);
 function tx(k){return T[lang]?(T[lang][k]??EN[k]):EN[k]}
 function renderChapters(){
-  $("chapters").innerHTML=CH.map(c=>`<li><button type="button" class="ch" data-sec="${c.id}"><span class="n">${c.k}</span><span class="t">${c[lang]}</span><span class="go">${tx("open")} →</span></button>${c.subs?`<div class="subs">${c.subs.map(s=>`<button type="button" data-sec="${s[0]}"><span>${s[1]}</span>${s[{en:2,es:3,fr:4,it:5,pt:6}[lang]]}</button>`).join("")}</div>`:""}</li>`).join("");
+  const list=(C,g)=>C.map(c=>`<li><button type="button" class="ch" data-sec="${c.id}"><span class="n">${c.k}</span><span class="t">${c[lang]}</span><span class="go">${tx("open")} →</span></button>${c.subs?`<div class="subs">${c.subs.map(s=>`<button type="button" data-sec="${s[0]}"><span>${s[1]}</span>${s[{en:2,es:3,fr:4,it:5,pt:6}[lang]]}</button>`).join("")}</div>`:""}</li>`).join("");
+  $("chapters").innerHTML=list(CH,"360");$("chapters-pb").innerHTML=list(CH_PB,"pb");
 }
+let curG="360";
+function vtitle(){return curG==="pb"?(({es:"Guía Photo Booth AI",fr:"Guide Photo Booth AI",it:"Guida Photo Booth AI",pt:"Guia Photo Booth AI"})[lang]||"Photo Booth AI Guide"):(({es:"Guía 360 Photo Booth",fr:"Guide 360 Photo Booth",it:"Guida 360 Photo Booth",pt:"Guia 360 Photo Booth"})[lang]||"360 Photo Booth Guide")}
 function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=tx(el.dataset.i);if(el.dataset.html!==undefined)el.innerHTML=v;else el.textContent=v});
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("cover-pb").setAttribute("aria-label",({es:"Abrir la Guía Photo Booth AI",fr:"Ouvrir le Guide Photo Booth AI",it:"Apri la Guida Photo Booth AI",pt:"Abrir o Guia Photo Booth AI"})[lang]||"Open the Photo Booth AI Guide");
   $("cover").setAttribute("aria-label",({es:"Abrir la Guía 360 Photo Booth",fr:"Ouvrir le Guide 360 Photo Booth",it:"Apri la Guida 360 Photo Booth",pt:"Abrir o Guia 360 Photo Booth"})[lang]||"Open the 360 Photo Booth Guide");
-  document.querySelector(".vtitle").firstChild.nodeValue=({es:"Guía 360 Photo Booth",fr:"Guide 360 Photo Booth",it:"Guida 360 Photo Booth",pt:"Guia 360 Photo Booth"})[lang]||"360 Photo Booth Guide";
+  $("vt").textContent=vtitle();
   renderChapters();
 }
 function setLang(l,fromGuide){lang=l;try{localStorage.setItem("sbai-lang",l)}catch(e){}render();
@@ -280,26 +356,34 @@ function setLang(l,fromGuide){lang=l;try{localStorage.setItem("sbai-lang",l)}cat
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 window.addEventListener("message",e=>{const d=e.data||{};if(d.sbai==="lang"&&["en","es","fr","it","pt"].includes(d.lang)&&d.lang!==lang)setLang(d.lang,true)});
 
-function openGuide(sec){
-  const f=$("frame"),want=GUIDE+(sec?"#"+sec:"");
-  if(!f.getAttribute("src")){f.setAttribute("src",want)}
+function openGuide(sec,g){
+  g=g==="pb"?"pb":"360";const base=g==="pb"?GUIDE_PB:GUIDE;
+  const f=$("frame"),want=base+(sec?"#"+sec:"");
+  if(!f.getAttribute("src")||curG!==g){curG=g;f.setAttribute("src",want)}
   else{try{f.contentWindow.postMessage({sbai:"lang",lang},"*");if(sec)f.contentWindow.postMessage({sbai:"go",id:sec},"*")}catch(e){f.setAttribute("src",want)}}
+  $("vt").textContent=vtitle();
   $("viewer").hidden=false;document.body.classList.add("locked");
-  try{history.replaceState(null,"","#360"+(sec?"."+sec:""))}catch(e){}
+  try{history.replaceState(null,"","#"+g+(sec?"."+sec:""))}catch(e){}
   $("close").focus();
 }
 function closeGuide(){$("viewer").hidden=true;document.body.classList.remove("locked");try{history.replaceState(null,"","#tutorials")}catch(e){}$("cover").focus()}
 $("frame").addEventListener("load",()=>{try{$("frame").contentWindow.postMessage({sbai:"lang",lang},"*")}catch(e){}});
-$("cover").addEventListener("click",()=>openGuide());
-$("open").addEventListener("click",()=>openGuide());
-$("chapters").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(b)openGuide(b.dataset.sec)});
+$("cover").addEventListener("click",()=>openGuide("","360"));
+$("open").addEventListener("click",()=>openGuide("","360"));
+$("chapters").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(b)openGuide(b.dataset.sec,"360")});
+$("chapters-pb").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(b)openGuide(b.dataset.sec,"pb")});
+$("cover-pb").addEventListener("click",()=>openGuide("","pb"));
+$("mod-360").addEventListener("click",()=>openGuide("","360"));
+$("mod-pb").addEventListener("click",()=>openGuide("","pb"));
+$("open-pb").addEventListener("click",()=>openGuide("","pb"));
 $("close").addEventListener("click",closeGuide);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("viewer").hidden)closeGuide()});
 $("copy").addEventListener("click",()=>{const done=()=>{$("copy").textContent=tx("copied");setTimeout(()=>$("copy").textContent=tx("copy"),1600)};
   try{navigator.clipboard.writeText($("mail").textContent).then(done,()=>{selectMail()})}catch(e){selectMail()}});
 function selectMail(){const r=document.createRange();r.selectNodeContents($("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r)}
 render();
-const h=location.hash.slice(1);if(h.startsWith("360")){const s=h.split(".")[1];openGuide(s&&CH.some(c=>c.id===s||(c.subs||[]).some(x=>x[0]===s))?s:"")}
+const h=location.hash.slice(1);if(h.startsWith("pb")){const s=h.split(".")[1];openGuide(s&&CH_PB.some(c=>c.id===s||(c.subs||[]).some(x=>x[0]===s))?s:"","pb")}
+else if(h.startsWith("360")){const s=h.split(".")[1];openGuide(s&&CH.some(c=>c.id===s||(c.subs||[]).some(x=>x[0]===s))?s:"")}
 
 /* 360 booth spinner on the cover: an arm sweeps the phone around the platform */
 (function(){const NS="http://www.w3.org/2000/svg",B=document.getElementById("sbtBack"),F=document.getElementById("sbtFront");if(!B||!F)return;

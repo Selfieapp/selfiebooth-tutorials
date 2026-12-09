@@ -3,7 +3,7 @@
      <div id="sbt-tutorials"></div>
      <script src="https://tutorials.selfieboothapp.com/assets/embed.js" defer></script>
    Shows the Tutorials section inline (auto height) and opens guides full screen.
-   Deep links: /tutorials#360  or  /tutorials#360.speed  */
+   Deep links: /tutorials#360, /tutorials#360.speed, /tutorials#pb, /tutorials#pb.ai-effects  */
 (function () {
   var me = document.currentScript;
   var BASE = (me && me.src ? me.src : "").replace(/\/assets\/embed\.js(\?.*)?$/, "") || "https://tutorials.selfieboothapp.com";
@@ -23,22 +23,23 @@
 
   function setHash(h) { try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
 
-  function open(sec, l) {
+  function open(sec, l, g) {
     if (l) lang = l;
-    var url = BASE + "/viewer.html" + (lang ? "?lang=" + lang : "") + (sec ? "#" + sec : "");
+    g = g === "pb" ? "pb" : "360";
+    var url = BASE + "/viewer.html?g=" + g + (lang ? "&lang=" + lang : "") + (sec ? "#" + sec : "");
     if (!overlay) {
       overlay = document.createElement("div");
       overlay.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#fff";
       viewer = document.createElement("iframe");
-      viewer.title = "360 Photo Booth Guide";
       viewer.style.cssText = "display:block;width:100%;height:100%;border:0";
       overlay.appendChild(viewer);
     }
+    viewer.title = g === "pb" ? "Photo Booth AI Guide" : "360 Photo Booth Guide";
     viewer.src = url;
     document.body.appendChild(overlay);
     prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
-    setHash("360" + (sec ? "." + sec : ""));
+    setHash(g + (sec ? "." + sec : ""));
   }
 
   function close() {
@@ -51,7 +52,7 @@
     if (ORIGINS.indexOf(e.origin) < 0) return;
     var d = e.data || {};
     if (d.sbt === "h" && d.h > 0) section.style.height = d.h + "px";
-    else if (d.sbt === "open") open(d.sec || "", d.lang);
+    else if (d.sbt === "open") open(d.sec || "", d.lang, d.g);
     else if (d.sbt === "close") close();
     else if (d.sbai === "lang") {
       lang = d.lang;
@@ -62,5 +63,6 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay && overlay.parentNode) close(); });
 
   var h = location.hash.slice(1);
-  if (h.indexOf("360") === 0) open(h.split(".")[1] || "");
+  if (h.indexOf("360") === 0) open(h.split(".")[1] || "", null, "360");
+  else if (h.indexOf("pb") === 0) open(h.split(".")[1] || "", null, "pb");
 })();

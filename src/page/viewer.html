@@ -45,7 +45,8 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </div>
 <script>
 const LANGS=["en","es","fr","it","pt"];
-const L={en:["Tutorials","360 Photo Booth Guide"],es:["Tutoriales","Guía 360 Photo Booth"],fr:["Tutoriels","Guide 360 Photo Booth"],it:["Tutorial","Guida 360 Photo Booth"],pt:["Tutoriais","Guia 360 Photo Booth"]};
+let G="360";try{if(new URLSearchParams(location.search).get("g")==="pb")G="pb"}catch(e){}
+const L=G==="pb"?{en:["Tutorials","Photo Booth AI Guide"],es:["Tutoriales","Guía Photo Booth AI"],fr:["Tutoriels","Guide Photo Booth AI"],it:["Tutorial","Guida Photo Booth AI"],pt:["Tutoriais","Guia Photo Booth AI"]}:{en:["Tutorials","360 Photo Booth Guide"],es:["Tutoriales","Guía 360 Photo Booth"],fr:["Tutoriels","Guide 360 Photo Booth"],it:["Tutorial","Guida 360 Photo Booth"],pt:["Tutoriais","Guia 360 Photo Booth"]};
 const EMBED=window.parent!==window;
 let lang=null;
 try{lang=new URLSearchParams(location.search).get("lang")}catch(e){}
@@ -63,7 +64,8 @@ window.addEventListener("message",e=>{if(e.source!==frame.contentWindow)return;c
 function close(){if(EMBED){try{parent.postMessage({sbt:"close"},"*")}catch(e){}}else location.href="./"}
 document.getElementById("close").addEventListener("click",close);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-frame.src="360/?lang="+lang+(sec?"#"+sec:"");
+frame.title=L.en[1];document.title=L.en[1]+" · Selfie Booth AI";
+frame.src=G+"/?lang="+lang+(sec?"#"+sec:"");
 paint();
 </script>
 </body>

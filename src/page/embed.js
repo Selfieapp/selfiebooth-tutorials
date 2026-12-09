@@ -13,7 +13,7 @@
   if (!host) { host = document.createElement("div"); host.id = "sbt-tutorials"; me.parentNode.insertBefore(host, me); }
 
   var section = document.createElement("iframe");
-  section.src = BASE + "/";
+  section.src = BASE + "/?v=2";
   section.title = "Selfie Booth AI Tutorials";
   section.setAttribute("scrolling", "no");
   section.style.cssText = "display:block;width:100%;height:1500px;border:0;overflow:hidden;background:transparent";
@@ -26,7 +26,7 @@
   function open(sec, l, g) {
     if (l) lang = l;
     g = g === "pb" ? "pb" : "360";
-    var url = BASE + "/viewer.html?g=" + g + (lang ? "&lang=" + lang : "") + (sec ? "#" + sec : "");
+    var url = BASE + "/viewer.html?v=2&g=" + g + (lang ? "&lang=" + lang : "") + (sec ? "#" + sec : "");
     if (!overlay) {
       overlay = document.createElement("div");
       overlay.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#fff";
